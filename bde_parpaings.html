@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BDE Parpaings — Du lourd, du très lourd.</title>
+<style>
+:root{
+  --yellow:#f4c430; --yellow2:#ffdf67; --black:#171717; --dark:#242424;
+  --paper:#f4f0e6; --grey:#777; --white:#fff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--black);font-family:Arial,Helvetica,sans-serif}
+header{position:sticky;top:0;z-index:20;background:var(--black);color:white;border-bottom:5px solid var(--yellow)}
+.nav-wrap{max-width:1180px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:1000;letter-spacing:1px}
+.mini-logo{width:44px;height:44px;background:var(--yellow);color:var(--black);display:grid;place-items:center;font-size:23px;border:3px solid white;transform:rotate(-4deg)}
+.brand small{display:block;color:var(--yellow);font-size:10px;letter-spacing:3px;margin-top:3px}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+nav button{background:transparent;color:white;border:1px solid #555;padding:11px 15px;font-weight:800;cursor:pointer;text-transform:uppercase;font-size:12px}
+nav button:hover,nav button.active{background:var(--yellow);color:var(--black);border-color:var(--yellow)}
+main{max-width:1180px;margin:auto;padding:25px 22px 70px}
+.page{display:none;animation:appear .25s ease}
+.page.active{display:block}
+@keyframes appear{from{opacity:.3;transform:translateY(7px)}to{opacity:1;transform:none}}
+.hero{min-height:510px;position:relative;display:flex;align-items:flex-end;overflow:hidden;background:
+linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.15)),
+linear-gradient(0deg,rgba(0,0,0,.7),transparent 65%),
+url("imageFondBDE.jpg") center/cover,
+repeating-linear-gradient(135deg,#777 0 24px,#999 24px 48px);
+border:8px solid var(--black);color:white}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 39px,rgba(255,255,255,.07) 40px)}
+.hero-content{position:relative;z-index:1;padding:clamp(25px,6vw,65px);max-width:760px}
+.logo-large{width:105px;height:105px;background:var(--yellow);color:var(--black);display:grid;place-items:center;font-size:54px;font-weight:1000;border:6px solid white;box-shadow:8px 8px 0 var(--black);transform:rotate(-5deg);margin-bottom:25px}
+.eyebrow{font-size:12px;letter-spacing:4px;color:var(--yellow);font-weight:900;text-transform:uppercase}
+h1{font-size:clamp(44px,8vw,88px);line-height:.88;margin:12px 0 20px;font-weight:1000;text-transform:uppercase;letter-spacing:-4px}
+.hero p{font-size:19px;line-height:1.5;max-width:570px}
+.stamp{display:inline-block;background:var(--yellow);color:var(--black);font-weight:1000;padding:10px 15px;transform:rotate(-2deg);margin-top:12px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;border-bottom:5px solid var(--black);padding:12px 0;margin:20px 0 24px}
+.section-head h2{font-size:clamp(32px,5vw,52px);margin:0;text-transform:uppercase;letter-spacing:-2px}
+.section-head span{font-size:11px;font-weight:900;letter-spacing:2px;color:#777;text-align:right}
+.intro-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-top:20px}
+.panel{background:white;border:3px solid var(--black);padding:22px;box-shadow:6px 6px 0 var(--black)}
+.panel.yellow{background:var(--yellow)}
+.panel h3{margin:0 0 10px;text-transform:uppercase;font-size:22px}
+.panel p{line-height:1.6;margin:0}
+.ticker{margin:22px 0;background:var(--black);color:var(--yellow);padding:13px;font-weight:1000;letter-spacing:2px;text-align:center;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.member,.product,.bonizec{background:white;border:3px solid var(--black);box-shadow:5px 5px 0 var(--black);overflow:hidden}
+.photo{height:190px;background:repeating-linear-gradient(135deg,#d5d0c4 0 15px,#c3bdae 15px 30px);display:grid;place-items:center;color:#514d45;text-align:center;font-weight:900;border-bottom:3px solid var(--black);padding:12px}
+.photo em{font-size:12px;font-style:normal;display:block;margin-top:7px;font-weight:600}
+.member-body,.product-body{padding:15px}
+.member-body h3,.product-body h3{margin:0 0 6px;text-transform:uppercase}
+.role{font-size:11px;font-weight:900;letter-spacing:2px;color:#8a6500;text-transform:uppercase}
+.name-placeholder{font-weight:800;margin-top:8px}
+.group-title{grid-column:1/-1;background:var(--yellow);padding:12px 15px;border:3px solid var(--black);font-weight:1000;text-transform:uppercase;margin-top:9px}
+.program-list{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.program-item{display:flex;gap:15px;background:white;border:3px solid var(--black);padding:18px;box-shadow:5px 5px 0 var(--black)}
+.program-icon{flex:0 0 48px;height:48px;background:var(--yellow);display:grid;place-items:center;font-size:24px;border:2px solid var(--black)}
+.program-item h3{margin:0 0 7px;text-transform:uppercase}
+.program-item p{margin:0;line-height:1.5;color:#444}
+.bonizec{margin-top:22px;display:grid;grid-template-columns:300px 1fr}
+.bonizec .photo{height:100%;min-height:210px;border-bottom:0;border-right:3px solid var(--black)}
+.bonizec .product-body{padding:22px}
+.shop-top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}
+.cart-pill{background:var(--yellow);border:3px solid var(--black);padding:10px 15px;font-weight:1000}
+.product .photo{height:170px}
+.price{font-size:24px;font-weight:1000;margin:12px 0}
+.product-body p{line-height:1.45;color:#444;min-height:58px}
+.add-btn,.checkout-btn{background:var(--black);color:white;border:0;padding:12px 15px;font-weight:900;text-transform:uppercase;cursor:pointer;width:100%}
+.add-btn:hover,.checkout-btn:hover{background:#444}
+.checkout{margin-top:25px;background:#fff;border:3px solid var(--black);padding:22px;box-shadow:6px 6px 0 var(--yellow)}
+.checkout h3{margin-top:0;text-transform:uppercase}
+#cartLines{line-height:1.8}
+#cartTotal{font-size:24px;font-weight:1000;margin:12px 0}
+.note{font-size:12px;color:#666;line-height:1.5}
+footer{background:var(--black);color:white;padding:25px;text-align:center;border-top:6px solid var(--yellow)}
+footer strong{color:var(--yellow)}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:50;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modal-card{max-width:480px;background:var(--paper);border:4px solid var(--black);padding:25px;box-shadow:9px 9px 0 var(--yellow)}
+.modal-card h2{margin-top:0;text-transform:uppercase}
+.modal-card button{margin-top:12px;background:var(--black);color:white;padding:12px 18px;border:0;font-weight:900;cursor:pointer}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.intro-grid,.program-list{grid-template-columns:1fr}.bonizec{grid-template-columns:1fr}.bonizec .photo{border-right:0;border-bottom:3px solid var(--black)}}
+@media(max-width:540px){.nav-wrap{align-items:flex-start;flex-direction:column}nav{width:100%}nav button{flex:1;padding:10px 7px;font-size:10px}.grid{grid-template-columns:1fr}.hero{min-height:470px}h1{letter-spacing:-2px}.section-head{align-items:flex-start;flex-direction:column}.section-head span{text-align:left}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav-wrap">
+    <div class="brand"><div class="mini-logo">▦</div><div>BDE PARPAINGS<small>DU LOURD, DU TRÈS LOURD.</small></div></div>
+    <nav aria-label="Navigation principale">
+      <button class="tab active" data-page="accueil">Accueil</button>
+      <button class="tab" data-page="membres">Les membres</button>
+      <button class="tab" data-page="programme">Le programme</button>
+      <button class="tab" data-page="boutique">La boutique</button>
+    </nav>
+  </div>
+</header>
+<main>
+<section id="accueil" class="page active">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="logo-large">▦</div>
+      <div class="eyebrow">Association officiellement pas officielle</div>
+      <h1>BDE<br>Parpaings</h1>
+      <p>Construire des amitiés, consolider les soirées et poser les bases d'un campus en béton.</p>
+      <div class="stamp">100 % ciment · 0 % finesse</div>
+    </div>
+  </div>
+  <div class="ticker">★ La seule asso qui a le cœur aussi dur que ses matériaux ★</div>
+  <div class="intro-grid">
+    <div class="panel"><h3>Notre mission</h3><p>Le BDE Parpaings rassemble les étudiants autour d'un projet simple : mettre de l'ambiance, bâtir des souvenirs et promouvoir le patrimoine merveilleux du parpaing.</p></div>
+    <div class="panel yellow"><h3>Notre devise</h3><p>« Un étudiant, un parpaing. Ensemble, construisons demain. »</p></div>
+  </div>
+</section>
+
+<section id="membres" class="page">
+  <div class="section-head"><h2>Le bureau</h2><span>LES VISAGES DU CHANTIER</span></div>
+  <div class="grid">
+    <div class="group-title">La présidence</div>
+    <article class="member"><div class="photo">imagePrez<em>Remplacer par la photo du président</em></div><div class="member-body"><div class="role">Président</div><h3>Nom du Prez</h3><div class="name-placeholder">Le chef de chantier.</div></div></article>
+    <div class="group-title">Les vice-présidences</div>
+    <article class="member"><div class="photo">imageVicePrez1</div><div class="member-body"><div class="role">Vice-Prez 1</div><h3>Nom à compléter</h3></div></article>
+    <article class="member"><div class="photo">imageVicePrez2</div><div class="member-body"><div class="role">Vice-Prez 2</div><h3>Nom à compléter</h3></div></article>
+    <article class="member"><div class="photo">imageVicePrez3</div><div class="member-body"><div class="role">Vice-Prez 3</div><h3>Nom à compléter</h3></div></article>
+    <div class="group-title">La trésorerie</div>
+    <article class="member"><div class="photo">imageTrez</div><div class="member-body"><div class="role">Trésorier</div><h3>Nom à compléter</h3></div></article>
+    <article class="member"><div class="photo">imageViceTrez1</div><div class="member-body"><div class="role">Vice-Trez 1</div><h3>Nom à compléter</h3></div></article>
+    <article class="member"><div class="photo">imageViceTrez2</div><div class="member-body"><div class="role">Vice-Trez 2</div><h3>Nom à compléter</h3></div></article>
+    <div class="group-title">Le secrétariat</div>
+    <article class="member"><div class="photo">imageSecretR</div><div class="member-body"><div class="role">SecrétR</div><h3>Nom à compléter</h3></div></article>
+    <article class="member"><div class="photo">imageViceSecretR1</div><div class="member-body"><div class="role">Vice-SecrétR 1</div><h3>Nom à compléter</h3></div></article>
+    <article class="member"><div class="photo">imageViceSecretR2</div><div class="member-body"><div class="role">Vice-SecrétR 2</div><h3>Nom à compléter</h3></div></article>
+    <div class="group-title">Les membres actifs</div>
+    <article class="member"><div class="photo">imageMembreActif1</div><div class="member-body"><div class="role">Membre actif</div><h3>Nom à compléter</h3></div></article>
+    <article class="member"><div class="photo">imageMembreActif2</div><div class="member-body"><div class="role">Membre actif</div><h3>Nom à compléter</h3></div></article>
+    <article class="member"><div class="photo">imageMembreActif3</div><div class="member-body"><div class="role">Membre actif</div><h3>Nom à compléter</h3></div></article>
+  </div>
+</section>
+
+<section id="programme" class="page">
+  <div class="section-head"><h2>Le programme</h2><span>DES PROMESSES EN BÉTON ARMÉ</span></div>
+  <div class="program-list">
+    <article class="program-item"><div class="program-icon">▦</div><div><h3>Cours de BTP</h3><p>Apprendre à consulter des murs en parpaings, reconnaître les grandes œuvres du patrimoine cimentier et parler chantier avec assurance.</p></div></article>
+    <article class="program-item"><div class="program-icon">📣</div><div><h3>Manifestations & blocus</h3><p>Ateliers humoristiques de prise de parole, organisation citoyenne et débats sur la vie étudiante — toujours dans un cadre légal et non violent.</p></div></article>
+    <article class="program-item"><div class="program-icon">🛡️</div><div><h3>Self-défense</h3><p>Initiation encadrée à la prévention, à la désescalade et aux bons réflexes pour se mettre en sécurité.</p></div></article>
+    <article class="program-item"><div class="program-icon">🥃</div><div><h3>Le rhum au WAF</h3><p>Une légende du folklore associatif. Dans la vraie vie : boissons sans alcool et bonne humeur pour tout le monde.</p></div></article>
+    <article class="program-item"><div class="program-icon">🔥</div><div><h3>Barbecue hebdomadaire</h3><p>Un rendez-vous convivial chaque semaine devant le bâtiment ENIB 1, avec ciné en plein air. Sous réserve d'autorisation et de météo favorable.</p></div></article>
+    <article class="program-item"><div class="program-icon">🧰</div><div><h3>Compte Mr Bricolage</h3><p>Un atelier pour apprendre à créer son compte client et découvrir les joies de la carte de fidélité.</p></div></article>
+  </div>
+  <div class="bonizec">
+    <div class="photo">imageBonizec<em>Photo de Bonizec à ajouter</em></div>
+    <div class="product-body"><div class="role">Projet prioritaire</div><h3>Ajouter Bonizec à la liste BDE</h3><p>Parce qu'aucun grand chantier ne se construit sans Bonizec. Cette section est réservée à sa photo officielle et à sa description légendaire.</p><p><strong>Description :</strong> [Écrire ici la présentation de Bonizec.]</p></div>
+  </div>
+</section>
+
+<section id="boutique" class="page">
+  <div class="section-head"><h2>La boutique</h2><span>DU MATÉRIEL DE QUALITÉ (À PEU PRÈS)</span></div>
+  <div class="shop-top"><p>Des produits certifiés par notre comité imaginaire.</p><div class="cart-pill">Panier : <span id="cartCount">0</span> article(s)</div></div>
+  <div class="grid" id="products">
+    <article class="product"><div class="photo">imageParpaing<em>Photo du parpaing classique</em></div><div class="product-body"><h3>Le parpaing classique</h3><p>Le modèle intemporel. Idéal pour bâtir une réputation solide.</p><div class="price">3,50 €</div><button class="add-btn" data-name="Parpaing classique" data-price="3.5">Ajouter au panier</button></div></article>
+    <article class="product"><div class="photo">imageParpaingManger<em>Photo du parpaing comestible</em></div><div class="product-body"><h3>Parpaing à manger</h3><p>Une gourmandise en forme de bloc. (Composition imaginaire, ne pas manger de matériaux de construction.)</p><div class="price">5,00 €</div><button class="add-btn" data-name="Parpaing à manger" data-price="5">Ajouter au panier</button></div></article>
+    <article class="product"><div class="photo">imageParpaingCompagnie<em>Photo du parpaing de compagnie</em></div><div class="product-body"><h3>Parpaing de compagnie</h3><p>Il ne parle pas, ne juge pas et garde parfaitement la porte.</p><div class="price">12,00 €</div><button class="add-btn" data-name="Parpaing de compagnie" data-price="12">Ajouter au panier</button></div></article>
+    <article class="product"><div class="photo">imagePelucheParpaing<em>Photo de la peluche</em></div><div class="product-body"><h3>Peluche parpaing</h3><p>Un compagnon tout doux, contrairement à son cousin de chantier.</p><div class="price">18,00 €</div><button class="add-btn" data-name="Peluche parpaing" data-price="18">Ajouter au panier</button></div></article>
+    <article class="product"><div class="photo">imageDefileParpaing<em>Photo du défilé</em></div><div class="product-body"><h3>Défilé de parpaings</h3><p>Un show absurde de mode cimentière, présenté par nos blocs les plus élégants.</p><div class="price">7,00 €</div><button class="add-btn" data-name="Défilé de parpaings" data-price="7">Ajouter au panier</button></div></article>
+    <article class="product"><div class="photo">imageEnchere<em>Visuel de l'enchère fictive</em></div><div class="product-body"><h3>Enchère du parpaing d'or</h3><p>Une enchère purement fictive, sans mise ni argent réel : le gagnant reçoit le titre honorifique de maître-maçon.</p><div class="price">0,00 €</div><button class="add-btn" data-name="Enchère fictive du parpaing d'or" data-price="0">Participer gratuitement</button></div></article>
+    <article class="product"><div class="photo">imageLoterie<em>Visuel de la loterie gratuite</em></div><div class="product-body"><h3>Loterie du ciment</h3><p>Tirage humoristique gratuit, sans achat obligatoire et sans gain monétaire.</p><div class="price">0,00 €</div><button class="add-btn" data-name="Loterie gratuite du ciment" data-price="0">Participer gratuitement</button></div></article>
+    <article class="product"><div class="photo">imageBerlingo<em>Photo du Berlingo</em></div><div class="product-body"><h3>Tour de Berlingo au Mr Bricolage</h3><p>Une visite guidée parodique du rayon bricolage et du parking, selon disponibilités et autorisations.</p><div class="price">4,00 €</div><button class="add-btn" data-name="Visite Berlingo / Mr Bricolage" data-price="4">Ajouter au panier</button></div></article>
+  </div>
+  <div class="checkout">
+    <h3>Récapitulatif du panier</h3>
+    <div id="cartLines">Ton panier est aussi vide qu'un sac de ciment après une soirée.</div>
+    <div id="cartTotal">Total : 0,00 €</div>
+    <button class="checkout-btn" id="checkoutBtn">Passer à la caisse (démo)</button>
+    <p class="note">Site humoristique : aucune commande réelle n'est enregistrée. Le bouton de caisse simule le parcours. Pour accepter de vrais paiements, il faudra créer un compte chez un prestataire (par exemple Stripe), configurer les produits et connecter un serveur sécurisé. Ne jamais collecter de numéro de carte bancaire directement dans cette page.</p>
+  </div>
+</section>
+</main>
+<footer><strong>BDE PARPAINGS</strong> — Association fictive, fondations imaginaires. <br><small>Fait avec du ciment, de l'humour et beaucoup trop de détermination.</small></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card"><h2 id="modalTitle">Commande simulée !</h2><p id="modalText">Ceci est une démonstration : aucun paiement n'a été effectué et aucune commande réelle n'est passée.</p><button id="closeModal">Retour au chantier</button></div>
+</div>
+<script>
+const tabs = document.querySelectorAll('.tab');
+const pages = document.querySelectorAll('.page');
+tabs.forEach(tab => tab.addEventListener('click', () => {
+  tabs.forEach(t => t.classList.toggle('active', t === tab));
+  pages.forEach(p => p.classList.toggle('active', p.id === tab.dataset.page));
+  window.scrollTo({top:0, behavior:'smooth'});
+}));
+
+let cart = [];
+const euro = n => n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+function renderCart(){
+  const count = cart.reduce((s,item)=>s+item.qty,0);
+  document.getElementById('cartCount').textContent = count;
+  const lines = document.getElementById('cartLines');
+  if(!cart.length){lines.textContent='Ton panier est aussi vide qu’un sac de ciment après une soirée.';}
+  else{
+    lines.innerHTML = cart.map((item,i)=>`<div>${item.qty} × ${item.name} — ${euro(item.price*item.qty)} <button data-remove="${i}" aria-label="Retirer ${item.name}" style="margin-left:8px;cursor:pointer">Retirer</button></div>`).join('');
+    lines.querySelectorAll('[data-remove]').forEach(btn=>btn.addEventListener('click',()=>{cart.splice(Number(btn.dataset.remove),1);renderCart();}));
+  }
+  document.getElementById('cartTotal').textContent='Total : '+euro(cart.reduce((s,item)=>s+item.price*item.qty,0));
+}
+document.querySelectorAll('.add-btn').forEach(btn=>btn.addEventListener('click',()=>{
+  const name=btn.dataset.name, price=Number(btn.dataset.price);
+  const existing=cart.find(x=>x.name===name);
+  if(existing) existing.qty++; else cart.push({name,price,qty:1});
+  renderCart();
+  const old=btn.textContent; btn.textContent='Ajouté !'; setTimeout(()=>btn.textContent=old,900);
+}));
+document.getElementById('checkoutBtn').addEventListener('click',()=>{
+  const modal=document.getElementById('modal');
+  document.getElementById('modalText').textContent=cart.length
+    ? 'Panier simulé : '+cart.reduce((s,x)=>s+x.qty,0)+' article(s), pour un total de '+euro(cart.reduce((s,x)=>s+x.price*x.qty,0))+'. Aucun paiement réel ne sera demandé.'
+    : 'Ton panier est vide. Même le chef de chantier ne peut pas valider une commande pareille.';
+  modal.classList.add('show');
+});
+document.getElementById('closeModal').addEventListener('click',()=>document.getElementById('modal').classList.remove('show'));
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('show')});
+</script>
+</body>
+</html>
